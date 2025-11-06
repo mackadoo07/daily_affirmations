@@ -1,0 +1,157 @@
+# ====================================================================
+
+# ====================================================================
+# STEP 1: Import the Random Module
+# ====================================================================
+# The random module gives us tools to make random selections.
+# We need to import it before we can use random.choice() to pick
+# a random phrase from our list.
+import random
+
+# ====================================================================
+# STEP 2: Create the List of Inspirational Phrases
+# ====================================================================
+# This list stores all 10 of our inspirational phrases.
+# Each phrase is a string (text) surrounded by quotes.
+# The phrases are separated by commas and enclosed in square brackets.
+# This is called a list in Python.
+phrases = [
+    "Today is full of possibilities",
+    "Every day is a fresh start",
+    "Believe in yourself",
+    "You are stronger than you think",
+    "Happiness is a choice you make",
+    "Keep going, you're doing great",
+    "Your potential is limitless",
+    "Success starts with a positive mindset",
+    "You are capable of amazing things",
+    "Tomorrow starts with today's efforts"
+]
+
+# ====================================================================
+# STEP 3: Display Welcome Messages
+# ====================================================================
+# These print statements show messages to the user.
+# print() displays text on the screen.
+# print() with nothing inside it creates a blank line for spacing.
+
+# Show a friendly welcome message
+print("Welcome! Let's start your day with positivity!")
+
+# Add a blank line to make the output easier to read
+print()
+
+# Tell the user what to do next
+print("Press Enter to see an inspirational message")
+
+# ====================================================================
+# STEP 4: Wait for the User to Press Enter
+# ====================================================================
+# input() makes the program pause and wait for the user to type
+# something and press Enter.
+# We don't need to save what they type, we just want them to press
+# Enter to continue, so we don't assign this to a variable.
+input()
+
+# Add a blank line for spacing
+print()
+
+# ====================================================================
+# STEP 5: Set Up the Loop Control Variable
+# ====================================================================
+# We will use a while loop to keep showing phrases until the user
+# wants to stop.
+# keep_showing is a boolean variable (True or False).
+# When it is True, the loop continues.
+# When it becomes False, the loop stops.
+keep_showing = True
+
+# ====================================================================
+# STEP 6: Main Loop - Keep Showing Phrases Until User Wants to Stop
+# ====================================================================
+# This while loop will repeat as long as keep_showing is True.
+# Each time through the loop, we show one random phrase and ask
+# if the user wants to see another one.
+while keep_showing:
+
+    # ================================================================
+    # STEP 6A: Select a Random Phrase
+    # ================================================================
+    # random.choice() automatically picks one random item from a list.
+    # It gives every item in the list an equal chance of being chosen.
+    # This is like putting all the phrases in a hat and drawing one out.
+    random_phrase = random.choice(phrases)
+
+    # ================================================================
+    # STEP 6B: Display the Random Phrase
+    # ================================================================
+    # Show the phrase to the user with decorative stars to make it
+    # look special and uplifting.
+
+    print("✨ Your inspirational message: ✨")
+    print(random_phrase)
+
+    # Add a blank line for spacing
+    print()
+
+    # ================================================================
+    # STEP 6C: Ask If the User Wants Another Phrase
+    # ================================================================
+    # Ask the user if they want to continue seeing phrases or if
+    # they are ready to start their day.
+
+    print("Would you like another phrase? (yes/no)")
+
+    # input() waits for the user to type something and press Enter.
+    # Whatever they type is stored in the variable user_answer.
+    # .lower() converts their answer to all lowercase letters.
+    # This means "Yes", "YES", and "yes" all become "yes", making
+    # our program work the same way no matter how they type it.
+    user_answer = input().lower()
+
+    # Add a blank line for spacing
+    print()
+
+    # ================================================================
+    # STEP 6D: Check the User's Answer
+    # ================================================================
+    # Now we need to decide what to do based on their answer.
+    # If they said "yes" (in any form), we continue the loop.
+    # If they said anything else, we stop the loop.
+
+    # The "in" operator checks if the word "yes" appears anywhere
+    # in what the user typed.
+    # This means "yes", "Yes", "yeah", and "yessir" all work!
+    if "yes" in user_answer:
+        # The user wants to see another phrase.
+        # Tell them to press Enter to continue.
+        print("Press Enter for your next message")
+
+        # Wait for them to press Enter
+        input()
+
+        # Add a blank line for spacing
+        print()
+
+        # We don't need to change keep_showing here because it is
+        # already True. The loop will just go back to the beginning
+        # and show another random phrase.
+
+    else:
+        # The user typed something that does not contain "yes",
+        # so they probably want to stop seeing phrases.
+        # Set keep_showing to False to end the loop.
+        keep_showing = False
+
+# ====================================================================
+# STEP 7: Display Farewell Message
+# ====================================================================
+# This code runs after the while loop ends (when keep_showing is False).
+# Show the user a final encouraging message before the program ends.
+print("Have a good day")
+
+# ====================================================================
+# END OF PROGRAM
+# ====================================================================
+# When Python reaches this point, there are no more instructions,
+# so the program automatically ends.
